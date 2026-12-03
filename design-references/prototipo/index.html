@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>EVDCGrid — Micro-redes DC</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=scenario-choices">
+<link rel="stylesheet" href="style.css?v=why-dc-icons">
 <script src="territorio.js?v=mainland-districts" defer></script>
-<script src="idioma.js?v=restored-headline" defer></script>
+<script src="idioma.js?v=why-dc-paths" defer></script>
 <script src="prototype.js?v=map-chargers-only" defer></script>
 <script src="navigation.js?v=site-study" defer></script>
 <script src="motion.js?v=wall-edge-fit" defer></script>
@@ -180,10 +180,28 @@
     </div>
   </div>
 </section>
+<section data-page="tecnologia" class="why-dc" id="why-dc" aria-labelledby="why-heading" hidden>
+  <div class="wrap why-opening" data-reveal>
+    <div><h1 id="why-heading">Porquê DC?</h1><p>Os painéis solares produzem corrente contínua (DC). As baterias dos veículos também carregam em DC. Se vai instalar carregadores, faz sentido ligar estes equipamentos numa rede que use o mesmo tipo de corrente.</p></div>
+    <figure class="why-paths">
+      <figcaption>Do painel à bateria do veículo</figcaption>
+      <div class="why-path"><h2>Com distribuição em corrente alternada</h2><ol><li><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h14l3 12H2L5 4zm-2 6h18M10 4 9 16m5-12 1 12m-3 0v4m-5 0h10"/></svg>Painel solar</span><b>DC</b></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m6 18 12-12M6 7h4m3 9q1-3 2-1t3-1"/></svg>Inversor</span><b>DC → AC</b></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4h10v16M2 20h14M7 7h4M14 11h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>Carregador</span><b>AC → DC</b></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="6" width="18" height="12" rx="2"/><path d="M22 10v4m-10-6-3 5h4l-2 3"/></svg>Bateria do veículo</span><b>DC</b></li></ol></div>
+      <div class="why-path"><h2>Com distribuição em corrente contínua</h2><ol><li><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h14l3 12H2L5 4zm-2 6h18M10 4 9 16m5-12 1 12m-3 0v4m-5 0h10"/></svg>Painel solar</span><b>DC</b></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4h10v16M2 20h14M7 7h4M14 11h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>Carregador DC</span><b>DC → DC</b></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="6" width="18" height="12" rx="2"/><path d="M22 10v4m-10-6-3 5h4l-2 3"/></svg>Bateria do veículo</span><b>DC</b></li></ol></div>
+    </figure>
+  </div>
+  <div class="why-advantages">
+    <ol class="wrap" data-reveal>
+      <li><h2>Menos perdas entre o painel e o carro</h2><p>Numa rede convencional, a energia solar passa para corrente alternada e volta a DC para carregar o carro. Uma micro-rede DC pode evitar essas duas conversões. O carregador ajusta a tensão à bateria.</p></li>
+      <li><h2>Mais carregamento nas horas de ponta</h2><p>Quando chegam várias carrinhas ao mesmo tempo, uma bateria local pode ajudar a alimentar os carregadores. Assim, é possível disponibilizar mais potência de carregamento dentro do limite da ligação à rede.</p></li>
+      <li><h2>Usar o sol mesmo depois de escurecer</h2><p>Se os veículos estão na estrada durante o dia, a bateria do parque pode guardar a produção solar para o regresso da frota. Isso reduz a eletricidade que é preciso comprar nessa altura.</p></li>
+      <li><h2>Instalar agora e ampliar por etapas</h2><p>Pode começar com os carregadores de que precisa hoje. Se a rede DC for dimensionada para crescer, novos postos, painéis ou baterias podem ligar-se à mesma infraestrutura.</p></li>
+    </ol>
+  </div>
+</section>
 <section data-page="tecnologia" class="technology" id="tecnologia" hidden>
   <div class="wrap tech-overview">
     <header class="tech-lead" data-reveal>
-      <div><h1>Uma rede local. Mais margem para crescer.</h1></div>
+      <div><h2>Uma rede local. Mais margem para crescer.</h2></div>
       <p class="tech-intro">Um barramento DC integra os ativos. A produção solar e a bateria ajudam a alimentar novas cargas dentro da potência disponível no local.</p>
     </header>
     <figure class="network" data-mode="solar" data-flow-diagram data-reveal>
@@ -232,6 +250,7 @@
     </div>
   </div>
 </section>
+
 <section data-page="aplicacoes" class="wrap applications" id="aplicacoes" hidden>
   <h1 data-reveal>Onde aplicar uma micro-rede DC</h1>
   <div class="application-grid">

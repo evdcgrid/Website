@@ -548,6 +548,41 @@ body[data-page=tecnologia] .top .header-cta{color:#f2f8f1;background:#23463a;bor
   }
 }
 
+@media (max-width: 600px) {
+  .study-figure { padding-bottom: 0; background: #f7f6f0; }
+  .study-note { display: contents; }
+  .study-note::before { display: none; }
+  .study-labels {
+    position: absolute;
+    top: calc(var(--mobile-pin-height) - 13px);
+    left: var(--mobile-x);
+    transform: translateY(-100%);
+    padding: .32rem .52rem;
+    background: #203d32;
+    border-radius: 3px;
+  }
+  .study-labels::after {
+    content: "";
+    position: absolute;
+    bottom: -8px; left: 0;
+    height: 8px; border-left: 2px solid #203d32;
+  }
+  [data-site-scenario=power] { --mobile-pin-height: 32cqw; }
+  [data-site-scenario=expand] { --mobile-pin-height: 41.333cqw; }
+  [data-site-scenario=new] { --mobile-pin-height: 22cqw; }
+  [data-site-scenario=expand] .study-labels { transform: translate(-100%, -100%); }
+  [data-site-scenario=expand] .study-labels::after { left: auto; right: 0; }
+  .study-pin-label { color: white; font-size: .75rem; }
+  .study-pin-label svg { width: 16px; height: 16px; }
+  .study-note .deployment-result { padding: 1rem 1.1rem 1.15rem; }
+  .study-figure figcaption {
+    bottom: auto; top: 66.667cqw; right: .45rem;
+    transform: translateY(-100%);
+    padding: .1rem .25rem;
+    background: #c9c1bb;
+  }
+}
+
 /* Field detail and circuit are two views of the same stage. */
 .home-technology .grid-story {
   grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr);
@@ -722,7 +757,7 @@ body[data-page=tecnologia] .top .header-cta{color:#f2f8f1;background:#23463a;bor
   gap: clamp(24px, 6vw, 85px);
   margin-bottom: clamp(22px, 2.8vw, 42px);
 }
-.tech-lead h1 {
+.tech-lead h2 {
   margin: .18em 0 0;
   font-size: clamp(3.2rem, 6.5vw, 6.5rem);
   font-weight: 550;
@@ -841,6 +876,41 @@ body[data-page=tecnologia] .top .header-cta{color:#f2f8f1;background:#23463a;bor
   color: #243e30;
   font-size: clamp(.96rem, 1.28vw, 1.13rem);
 }
+.why-dc { background: #132c26; color: #f2f8f1; }
+.why-opening { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(24px, 5vw, 80px); padding-block: clamp(40px, 6vw, 92px); }
+.why-opening h1 { font-size: clamp(3.6rem, 7.6vw, 8rem); line-height: .96; letter-spacing: -.065em; }
+.why-opening p { max-width: 39ch; font-size: clamp(1.05rem, 1.45vw, 1.35rem); margin-top: 1.4rem; color: #d3e4da; }
+.why-paths { background: #e6ecdf; color: #183c30; padding: clamp(16px,3vw,44px); }
+.why-paths figcaption { font-size: clamp(1.35rem,2.4vw,2.25rem); letter-spacing: -.04em; font-weight: 550; line-height: 1.1; }
+.why-path { margin-top: 1.6rem; color: #47574d; }
+.why-path:last-child { color: #14583e; }
+.why-path h2 { font-size: .94rem; font-weight: 650; letter-spacing: normal; }
+.why-path ol { display: flex; padding: 0; margin: .75rem 0 0; list-style: none; }
+.why-path li { position: relative; flex: 1; min-width: 0; padding: 1rem .25rem 0 0; font-size: clamp(.73rem,1vw,.94rem); line-height: 1.2; }
+.why-path li::before { content: ""; position: absolute; top: 3px; left: 0; right: 0; height: 2px; background: currentColor; }
+.why-path li:last-child::before { display: none; }
+.why-path li::after { content: ""; position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.why-path li span { display: flex; align-items: flex-start; gap: .35rem; }
+.why-path li svg { flex: none; width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.why-path li b { display: block; }
+.why-path li b { margin-top: .35rem; font: .78rem/1.3 var(--mono); white-space: nowrap; }
+@media (max-width: 480px) {
+  .why-path ol { flex-direction: column; }
+  .why-path li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .5rem 0 .5rem 1rem; font-size: .88rem; }
+  .why-path li span { align-items: center; }
+  .why-path li::before { left: 3px; top: 50%; width: 2px; height: 100%; }
+  .why-path li::after { top: calc(50% - 4px); }
+  .why-path li b { margin: 0; }
+}
+.why-advantages { background: #e8eee4; color: #19382f; padding-block: clamp(30px,5vw,76px); }
+.why-advantages ol { padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem clamp(30px,6vw,90px); list-style: none; counter-reset: advantage; }
+.why-advantages li { counter-increment: advantage; display: grid; grid-template-columns: auto 1fr; align-content: start; gap: .6rem 1rem; border-top: 1px solid #9fae9f; padding-top: 1rem; }
+.why-advantages li::before { content: counter(advantage,decimal-leading-zero); font: .85rem/2 var(--mono); color: #46624e; }
+.why-advantages h2 { font-size: clamp(1.45rem,2.1vw,2.2rem); line-height: 1.1; font-weight: 550; }
+.why-advantages p { grid-column: 2; color: #3d5246; max-width: 52ch; }
+@media (max-width:760px) {
+  .why-opening, .why-advantages ol { grid-template-columns: 1fr; }
+}
 .tech-principles { background: #f5f7f4; color: var(--ink); padding-block: clamp(48px, 6vw, 100px); }
 .principles-layout {
   display: grid;
@@ -868,7 +938,7 @@ body[data-page=tecnologia] .top .header-cta{color:#f2f8f1;background:#23463a;bor
 @media (max-width: 760px) {
   .tech-lead, .principles-layout { grid-template-columns: minmax(0, 1fr); }
   .tech-lead { gap: 1rem; }
-  .tech-lead h1 { font-size: clamp(2.8rem, 9.6vw, 4rem); }
+  .tech-lead h2 { font-size: clamp(2.8rem, 9.6vw, 4rem); }
   .technology .network {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "controls" "scene" "circuit" "caption";
