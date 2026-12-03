@@ -79,32 +79,27 @@ function selectedName(select) {
 
 function showEstimate(value, message, period = "", ac, acChargers, dcChargers) {
   const locale = language === "en" ? "en-GB" : "pt-PT";
-  function compact(n, money = false) {
+  function compact(n) {
     const scale = n >= 1e6 ? 1e6 : n >= 1e3 ? 1e3 : 1;
-    const digits = scale === 1e6 ? 2 : scale === 1e3 && !money ? 1 : 0;
+    const digits = scale === 1e6 ? 2 : scale === 1e3 ? 1 : 0;
     const amount = (n / scale).toLocaleString(locale, {maximumFractionDigits: digits});
     const unit = scale === 1e6 ? "M" : scale === 1e3 ? "k" : "";
-    if (language === "en") return (money ? "€" : "") + amount + unit;
-    return amount + (unit || money ? " " : "") + unit + (money ? "€" : "");
+    if (language === "en") return amount + unit;
+    return amount + (unit ? " " : "") + unit;
   }
   const comparison = document.querySelector("#estimate-comparison");
   comparison.hidden = ![value, ac, acChargers, dcChargers].every(Number.isFinite);
   if (!comparison.hidden) {
     const gain = dcChargers - acChargers;
-    const difference = ac - value;
     const totalLabel = dcChargers === 1 ? "{n} carregador" : "{n} carregadores";
     const gainLabel = gain === 0 ? "Mesmo número de carregadores que em AC" : gain > 0 ? "Mais {n} do que em AC" : "Menos {n} do que em AC";
     document.querySelector("#capacity-count").textContent = translate(totalLabel).replace("{n}", compact(dcChargers));
     document.querySelector("#capacity-rating").textContent = translate(dcChargers === 1 ? "(11 kW)" : "(11 kW cada)");
     document.querySelector("#capacity-gain").textContent = translate(gainLabel).replace("{n}", compact(Math.abs(gain)));
-    document.querySelector("#dc-cost").textContent = compact(value, true);
-    document.querySelector("#ac-cost").textContent = compact(ac, true);
-    document.querySelector("#cost-label").textContent = translate(difference < 0 ? "Investimento adicional" : "Poupança estimada");
-    document.querySelector("#cost-value").textContent = compact(Math.abs(difference), true);
   }
   estimate.hidden = !comparison.hidden;
   estimate.dataset.status = "message";
-  if (comparison.hidden) estimate.textContent = typeof value === "number" ? compact(value, true) : translate(value);
+  if (comparison.hidden) estimate.textContent = translate(typeof value === "number" ? "Estimativa indisponível" : value);
   estimateMessage.hidden = !comparison.hidden;
   estimateMessage.textContent = translate(message);
   document.querySelector("#period").textContent = period ? translate("Período dos dados") + ": " + period + "." : "";
@@ -236,3 +231,12 @@ for (const button of languageButtons) {
     refreshMap();
   });
 }
+
+
+document.querySelector(".map-card-link").addEventListener("click", event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const mapSection = document.querySelector("#mapa");
+  mapSection.focus({preventScroll: true});
+  mapSection.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+});

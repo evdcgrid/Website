@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <title>EVDCGrid — Micro-redes DC</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=wall-edge-fit">
+<link rel="stylesheet" href="style.css?v=scenario-choices">
 <script src="territorio.js?v=mainland-districts" defer></script>
-<script src="idioma.js?v=home-solar-charge" defer></script>
-<script src="prototype.js?v=map-card" defer></script>
+<script src="idioma.js?v=restored-headline" defer></script>
+<script src="prototype.js?v=map-chargers-only" defer></script>
 <script src="navigation.js?v=site-study" defer></script>
 <script src="motion.js?v=wall-edge-fit" defer></script>
 <script src="gallery.js?v=application-index" defer></script>
@@ -37,7 +37,7 @@
 <section data-page="home" class="wrap hero hero-cinema" aria-labelledby="headline">
   <div class="hero-copy">
     <h1 id="headline">Soluções de carregamento de veículos elétricos com micro-redes DC</h1>
-    <div class="hero-description" data-reveal><p class="intro">Desenhamos a micro-rede à medida do seu local. Ao ligar carregadores, painéis solares e baterias em corrente contínua, é possível reduzir etapas de conversão e alimentar mais carregadores com a potência disponível.</p>
+    <div class="hero-description" data-reveal><p class="intro">Desenhamos micro-redes DC à medida do seu local. Ao ligar carregadores, painéis solares e baterias em corrente contínua, é possível reduzir etapas de conversão e alimentar mais carregadores com a potência disponível.</p>
     <div class="actions"><a class="button" href="#contacto">Falar sobre o meu projeto <span aria-hidden="true">↗</span></a><a class="text-link" href="?pagina=tecnologia#tecnologia">Ver como funciona <span aria-hidden="true">↓</span></a></div>
     <p class="hero-credit">Visualização conceptual</p></div>
   </div>
@@ -45,24 +45,26 @@
 <section data-page="home" class="mobility-chapter" id="mobilidade">
   <div class="opening-continuation" aria-hidden="true"></div>
   <div class="wrap site-study" data-site-scenario="power">
-  <div class="study-heading" data-reveal><h2>O local dita a solução.</h2><p class="intro">Num projeto de raiz ou numa expansão, integramos equipamentos de diferentes fornecedores. O ponto de partida é o que precisa de alimentar e quando.</p></div>
+  <div class="study-heading" data-reveal><h2>Capacidade onde a rede não chega</h2><p class="intro">Num projeto de raiz ou numa expansão, integramos equipamentos de diferentes fornecedores. O ponto de partida é o que precisa de alimentar e quando.</p></div>
   <div class="study-workspace" data-reveal>
-    <div class="deployment-options" role="group" aria-label="Tipo de projeto">
-      <button type="button" data-scenario="power" aria-pressed="true">Potência limitada</button>
-      <button type="button" data-scenario="expand" aria-pressed="false">Alargar um local</button>
-      <button type="button" data-scenario="new" aria-pressed="false">Construir de raiz</button>
+    <p class="scenario-question" id="scenario-question">O que precisa de fazer?</p>
+    <div class="deployment-options" role="group" aria-labelledby="scenario-question">
+      <button type="button" data-scenario="power" aria-pressed="true" aria-controls="scenario-diagram">Carregar com potência limitada</button>
+      <button type="button" data-scenario="expand" aria-pressed="false" aria-controls="scenario-diagram">Acrescentar carregadores</button>
+      <button type="button" data-scenario="new" aria-pressed="false" aria-controls="scenario-diagram">Planear um novo local</button>
     </div>
-    <figure class="study-figure">
+    <figure id="scenario-diagram" class="study-figure">
       <div class="study-camera">
         <img src="modelo-parque.webp" width="1500" height="1000" alt="" loading="lazy">
-        <span class="study-pin pin-power"><span>Bateria</span></span>
-        <span class="study-pin pin-expand"><span>Lugares de carregamento</span></span>
-        <span class="study-pin pin-new"><span>Cobertura solar</span></span>
+        <span class="study-pin pin-power"></span><span class="study-pin pin-expand"></span><span class="study-pin pin-new"></span>
+      </div>
+      <div class="study-note">
+        <div class="study-labels"><span class="pin-power"><span class="study-pin-label"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2" y="4" width="11" height="8" rx="1.5"/><path d="M15 7v2M8 5.5 6.5 8h2L7 10.5"/></svg>Bateria</span></span><span class="pin-expand"><span class="study-pin-label"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 3v5m4-5v5M3 7h6v1.5a3 3 0 0 1-3 3V14m5-4v5m-2.5-2.5h5"/></svg>Novos lugares de carregamento</span></span><span class="pin-new"><span class="study-pin-label"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4h8l2 7H2l2-7zm-.8 3.5h9.6M7 4l-.5 7m3-7 .5 7M8 11v3m-3 0h6"/></svg>Cobertura solar</span></span></div>
+        <div class="deployment-result" aria-live="polite"><h3 id="scenario-title">Instalar carregadores com a potência disponível</h3><p id="scenario-copy">Avaliamos o limite da ligação e os picos de carregamento. Uma bateria pode cobrir parte desses picos e reduzir a necessidade de reforçar a ligação.</p></div>
       </div>
       <figcaption>Visualização conceptual</figcaption>
     </figure>
     <div class="study-detail">
-    <div class="deployment-result" aria-live="polite"><h3 id="scenario-title">Instalar carregadores com a potência disponível</h3><p id="scenario-copy">Avaliamos o limite da ligação e os picos de carregamento. Uma bateria pode cobrir parte desses picos e reduzir a necessidade de reforçar a ligação.</p></div>
     <a class="text-link" href="?pagina=aplicacoes#carregamento">Explorar carregamento elétrico <span aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -82,7 +84,9 @@
   <div class="wrap grid-story">
     <figure class="story-visual" data-stage="solar" data-flow-diagram>
       <div class="component-detail" aria-hidden="true">
-        <div class="component-texture"></div>
+        <div class="component-frame component-frame--solar"></div>
+        <div class="component-frame component-frame--bus"></div>
+        <div class="component-frame component-frame--battery"></div>
       </div>
       <svg class="story-circuit" viewBox="0 0 560 306" aria-hidden="true" focusable="false">
         <g class="story-wires">
@@ -253,9 +257,9 @@
     <li><b>Preparar a instalação</b><p>A solução é dimensionada para simplificar a obra e a ligação sempre que possível. Os prazos e requisitos de licenciamento e ligação dependem do local e do operador de rede aplicável.</p></li>
   </ol></div>
 </section>
-<section data-page="aplicacoes" hidden class="map-section" id="mapa"><div class="wrap">
+<section data-page="aplicacoes" hidden class="map-section" id="mapa" tabindex="-1"><div class="wrap">
   <h2 data-reveal>Que potencial de carregamento tem o seu município?</h2>
-  <p class="intro" data-reveal>Explore quantos pontos de carregamento a rede de iluminação pública pode viabilizar e compare o investimento em DC e AC.</p>
+  <p class="intro" data-reveal>Explore quantos pontos de carregamento a rede de iluminação pública pode viabilizar e compare a capacidade de carregamento em DC e AC.</p>
   <div class="map-layout" data-reveal>
     <div class="map-panel">
       <div class="filters">
@@ -269,18 +273,12 @@
         <div id="estimate-comparison" hidden>
           <h3>Potencial estimado em DC</h3>
           <strong id="capacity-value"><span id="capacity-count"></span> <small id="capacity-rating"></small></strong><p id="capacity-gain"></p>
-          <h4>Investimento estimado na rede</h4>
-          <dl class="network-costs">
-            <div><dt>Rede DC</dt><dd id="dc-cost"></dd></div>
-            <div><dt>AC de referência</dt><dd id="ac-cost"></dd></div>
-            <div><dt id="cost-label"></dt><dd id="cost-value"></dd></div>
-          </dl>
         </div>
         <p id="estimate-message">Estimativa indicativa de investimento.</p>
       </div>
       <button type="button" id="retry" class="text-link" hidden>Tentar novamente</button>
       <div class="map-actions"><a class="text-link" id="map-explore" href="#district">Explorar por distrito</a><a class="text-link" href="#contacto">Falar sobre um local</a></div>
-      <details id="method"><summary>Ver cálculo</summary><p>Modelo do estudo de caso do Areeiro. O número de lâmpadas é agrupado em circuitos de até 300 e multiplicado pelo custo de referência de 158 940 € por circuito DC.</p><p id="period"></p><p>Fonte de cadastro: <a class="text-link" href="https://e-redes.opendatasoft.com/explore/dataset/cadastro_iluminacao_publica/">E‑REDES</a>. O valor depende do dimensionamento e das condições do local.</p></details>
+      <details id="method"><summary>Ver cálculo</summary><p>Estimativa de carregadores de 11 kW baseada no número de lâmpadas e no modelo do estudo de caso do Areeiro.</p><p id="period"></p><p>Fonte de cadastro: <a class="text-link" href="https://e-redes.opendatasoft.com/explore/dataset/cadastro_iluminacao_publica/">E‑REDES</a>. O valor depende do dimensionamento e das condições do local.</p></details>
     </div>
     <figure class="map-figure">
       <figcaption><span id="map-level">Distritos</span><button class="back text-link" id="map-back" type="button" hidden>↑ Subir um nível</button></figcaption>

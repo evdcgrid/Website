@@ -29,6 +29,13 @@ const retry = document.querySelector("#retry");
 const mapBack = document.querySelector("#map-back");
 const svgNamespace = "http://www.w3.org/2000/svg";
 const api = "https://e-redes.opendatasoft.com/api/explore/v2.1/catalog/datasets/cadastro_iluminacao_publica/records";
+const lampsPerCircuit = 50;
+const dcChargersPerCircuit = 3;
+const acChargersPerCircuit = 1;
+const referenceCircuitLamps = 300;
+const referenceDcCost = 158940;
+const referenceAcCost = 253733;
+const referenceAcChargersPerCircuit = 4;
 const estimateCache = new Map();
 let activeRequest;
 
@@ -79,32 +86,25 @@ function selectedName(select) {
 
 function showEstimate(value, message, period = "", ac, acChargers, dcChargers) {
   const locale = language === "en" ? "en-GB" : "pt-PT";
-  function compact(n, money = false) {
+  function compact(n) {
     const scale = n >= 1e6 ? 1e6 : n >= 1e3 ? 1e3 : 1;
-    const digits = scale === 1e6 ? 2 : scale === 1e3 && !money ? 1 : 0;
+    const digits = scale === 1e6 ? 2 : scale === 1e3 ? 1 : 0;
     const amount = (n / scale).toLocaleString(locale, {maximumFractionDigits: digits});
     const unit = scale === 1e6 ? "M" : scale === 1e3 ? "k" : "";
-    if (language === "en") return (money ? "€" : "") + amount + unit;
-    return amount + (unit || money ? " " : "") + unit + (money ? "€" : "");
+    if (language === "en") return amount + unit;
+    return amount + (unit ? " " : "") + unit;
   }
   const comparison = document.querySelector("#estimate-comparison");
   comparison.hidden = ![value, ac, acChargers, dcChargers].every(Number.isFinite);
   if (!comparison.hidden) {
-    const gain = dcChargers - acChargers;
-    const difference = ac - value;
     const totalLabel = dcChargers === 1 ? "{n} carregador" : "{n} carregadores";
-    const gainLabel = gain === 0 ? "Mesmo número de carregadores que em AC" : gain > 0 ? "Mais {n} do que em AC" : "Menos {n} do que em AC";
     document.querySelector("#capacity-count").textContent = translate(totalLabel).replace("{n}", compact(dcChargers));
     document.querySelector("#capacity-rating").textContent = translate(dcChargers === 1 ? "(11 kW)" : "(11 kW cada)");
-    document.querySelector("#capacity-gain").textContent = translate(gainLabel).replace("{n}", compact(Math.abs(gain)));
-    document.querySelector("#dc-cost").textContent = compact(value, true);
-    document.querySelector("#ac-cost").textContent = compact(ac, true);
-    document.querySelector("#cost-label").textContent = translate(difference < 0 ? "Investimento adicional" : "Poupança estimada");
-    document.querySelector("#cost-value").textContent = compact(Math.abs(difference), true);
+    document.querySelector("#capacity-ac").textContent = translate("{n} em AC").replace("{n}", compact(acChargers));
   }
   estimate.hidden = !comparison.hidden;
   estimate.dataset.status = "message";
-  if (comparison.hidden) estimate.textContent = typeof value === "number" ? compact(value, true) : translate(value);
+  if (comparison.hidden) estimate.textContent = translate(typeof value === "number" ? "Estimativa indisponível" : value);
   estimateMessage.hidden = !comparison.hidden;
   estimateMessage.textContent = translate(message);
   document.querySelector("#period").textContent = period ? translate("Período dos dados") + ": " + period + "." : "";
@@ -122,6 +122,20 @@ async function getRecords(where, limit, signal, offset = 0) {
   return data.results;
 }
 
+function calculateEstimate(totalLamps, period) {
+  const completeCircuits = Math.floor(totalLamps / lampsPerCircuit);
+  const billedCircuits = Math.ceil(totalLamps / lampsPerCircuit);
+  const dcCostPerCircuit = referenceDcCost * lampsPerCircuit / referenceCircuitLamps;
+  const acCostPerCircuit = referenceAcCost * acChargersPerCircuit / referenceAcChargersPerCircuit;
+  return [
+    billedCircuits * dcCostPerCircuit,
+    period,
+    billedCircuits * acCostPerCircuit,
+    completeCircuits * acChargersPerCircuit,
+    completeCircuits * dcChargersPerCircuit,
+  ];
+}
+
 async function readEstimate(names, signal) {
   const fields = ["distrito", "concelho", "freguesia"];
   const location = names.map((name, index) => clause(fields[index], name)).join(" AND ");
@@ -134,8 +148,8 @@ async function readEstimate(names, signal) {
     total += records.reduce((sum, row) => sum + (Number(row.lampadas) || 0), 0);
     if (records.length < 100) break;
   }
-  const circuits = Math.ceil(total / 300);
-  return [circuits * 158940, String(latest.mes).padStart(2, "0") + "/" + latest.ano, circuits * 253733, Math.floor(total / 300 * 47.8 / 11), Math.floor(total / 300 * 193.2 / 11)];
+  const period = String(latest.mes).padStart(2, "0") + "/" + latest.ano;
+  return calculateEstimate(total, period);
 }
 
 async function refreshEstimate() {
@@ -146,7 +160,8 @@ async function refreshEstimate() {
   const names = [district, municipality, parish].map(selectedName).filter(Boolean);
   document.querySelector("#location-label").textContent = names.join(" / ") || translate("Portugal continental");
   retry.hidden = true;
-  const saved = names.length < 2 ? territoryData.estimates[key || "portugal"] : estimateCache.get(key);
+  const cachedLamps = names.length < 2 ? territoryData.lampTotals[key || "portugal"] : undefined;
+  const saved = cachedLamps ? calculateEstimate(...cachedLamps) : estimateCache.get(key);
   if (saved) {
     showEstimate(saved[0], "Estimativa indicativa de investimento.", ...saved.slice(1));
     return;
@@ -236,3 +251,12 @@ for (const button of languageButtons) {
     refreshMap();
   });
 }
+
+
+document.querySelector(".map-card-link").addEventListener("click", event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const mapSection = document.querySelector("#mapa");
+  mapSection.focus({preventScroll: true});
+  mapSection.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+});
