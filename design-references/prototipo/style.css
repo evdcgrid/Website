@@ -1066,3 +1066,20 @@ body[data-page=tecnologia] .top .header-cta{color:#f2f8f1;background:#23463a;bor
 .map-card-link:hover > span { text-decoration: underline; }
 #map-preview { flex: 0 0 clamp(28px, 4vw, 60px); width: clamp(28px, 4vw, 60px); height: clamp(44px, 5.2vw, 74px); }
 #map-preview path { fill: #276c55; stroke: #eaf1e9; stroke-width: .65px; vector-effect: non-scaling-stroke; }
+
+.footer { display: grid; grid-template-columns: minmax(0,1fr) minmax(0, min(65%, 735px)) minmax(0,1fr); padding-block: 1.15rem; gap: clamp(1rem, 3vw, 3rem); color: #23483c; }
+.footer-brand { flex: none; width: clamp(138px, 13vw, 174px); height: 44px; background: currentColor; mask: url("marca.svg") left center / contain no-repeat; }
+.funding-footer { display: flex; justify-content: center; align-items: center; gap: 1.15rem; color: #515954; }
+.funding-footer img { width: min(230px,100%); height: auto; flex-shrink: 0; }
+.funding-footer p { max-width: 68ch; text-wrap: balance; font-size: .76rem; line-height: 1.45; }
+.footer .text-link { justify-self: end; font-size: .85rem; }
+@media (max-width: 1140px) { .funding-footer { flex-direction: column; align-items: center; text-align: center; gap: .55rem; } }
+@media (max-width: 760px) {
+  .footer { grid-template-columns: 1fr; justify-items: center; gap: .65rem; }
+  .footer .text-link { justify-self: center; }
+  .funding-footer { grid-column: 1 / -1; }
+}
+@media (max-width: 389px) {
+  .funding-footer p { width: calc(100vw - 12px); font-size: clamp(.67rem, 3.35vw, .76rem); }
+  .funding-footer { min-width: 0; align-self: stretch; }
+}
